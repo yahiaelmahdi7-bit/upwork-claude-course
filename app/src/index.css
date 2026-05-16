@@ -1,0 +1,494 @@
+@import "highlight.js/styles/github.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 10px;
+
+    /* Calm paper theme — warm off-white, soft graphite text, sage accent */
+    --background: oklch(0.985 0.006 85);
+    --foreground: oklch(0.24 0.012 70);
+    --surface:    oklch(0.97 0.008 85);
+    --surface-2:  oklch(0.955 0.01 85);
+    --card:       oklch(1 0 0);
+    --card-foreground: oklch(0.24 0.012 70);
+
+    --primary:            oklch(0.48 0.07 165);
+    --primary-foreground: oklch(0.985 0.006 85);
+
+    --secondary:            oklch(0.94 0.012 85);
+    --secondary-foreground: oklch(0.24 0.012 70);
+
+    --muted:              oklch(0.95 0.01 85);
+    --muted-foreground:   oklch(0.50 0.012 70);
+
+    --accent:             oklch(0.92 0.04 75);
+    --accent-foreground:  oklch(0.24 0.012 70);
+
+    --destructive: oklch(0.55 0.15 25);
+    --success:     oklch(0.55 0.10 155);
+    --warning:     oklch(0.70 0.12 75);
+
+    --border:        oklch(0.91 0.01 80);
+    --border-strong: oklch(0.82 0.012 75);
+    --input:         oklch(0.93 0.012 80);
+    --ring:          oklch(0.55 0.07 165);
+
+    /* Module accents — muted earth tones, ~0.55–0.65 lightness */
+    --mod-00: oklch(0.62 0.10 60);   /* sand */
+    --mod-01: oklch(0.55 0.08 165);  /* sage */
+    --mod-02: oklch(0.55 0.08 230);  /* slate blue */
+    --mod-03: oklch(0.55 0.10 320);  /* mauve */
+    --mod-04: oklch(0.60 0.12 30);   /* terracotta */
+    --mod-05: oklch(0.60 0.10 110);  /* moss */
+    --mod-06: oklch(0.55 0.08 200);  /* dusty teal */
+    --mod-07: oklch(0.55 0.09 280);  /* lavender */
+    --mod-08: oklch(0.62 0.10 75);   /* honey */
+    --mod-09: oklch(0.55 0.10 15);   /* rust */
+
+    /* Typography prefs — defaults (md, narrow, comfortable) */
+    --font-size-body: 1.0625rem;     /* 17px — md */
+    --line-height-body: 1.75;
+    --max-line-length: 58ch;         /* narrow — Stripe-Press feel */
+    --section-spacing: 1.1em;        /* comfortable */
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* Dark theme — warm graphite, not blue-black. Mirrors the light palette  */
+  /* so the sage primary, module accents, and contrast ratios still work.   */
+  /* ---------------------------------------------------------------------- */
+  :root.dark,
+  html[data-theme="dark"] {
+    --background:         oklch(0.19 0.012 70);
+    --foreground:         oklch(0.92 0.006 85);
+    --surface:            oklch(0.23 0.012 70);
+    --surface-2:          oklch(0.26 0.012 70);
+    --card:               oklch(0.22 0.012 70);
+    --card-foreground:    oklch(0.92 0.006 85);
+
+    --primary:            oklch(0.66 0.08 165);
+    --primary-foreground: oklch(0.17 0.012 70);
+
+    --secondary:            oklch(0.28 0.012 70);
+    --secondary-foreground: oklch(0.92 0.006 85);
+
+    --muted:              oklch(0.24 0.012 70);
+    --muted-foreground:   oklch(0.70 0.012 70);
+
+    --accent:             oklch(0.30 0.03 75);
+    --accent-foreground:  oklch(0.92 0.006 85);
+
+    --destructive: oklch(0.65 0.16 25);
+    --success:     oklch(0.65 0.10 155);
+    --warning:     oklch(0.75 0.12 75);
+
+    --border:        oklch(0.30 0.012 80);
+    --border-strong: oklch(0.42 0.012 75);
+    --input:         oklch(0.28 0.012 80);
+    --ring:          oklch(0.66 0.08 165);
+
+    color-scheme: dark;
+  }
+
+  /* "system" mode — follow the OS preference. */
+  @media (prefers-color-scheme: dark) {
+    html[data-theme="system"] {
+      --background:         oklch(0.19 0.012 70);
+      --foreground:         oklch(0.92 0.006 85);
+      --surface:            oklch(0.23 0.012 70);
+      --surface-2:          oklch(0.26 0.012 70);
+      --card:               oklch(0.22 0.012 70);
+      --card-foreground:    oklch(0.92 0.006 85);
+
+      --primary:            oklch(0.66 0.08 165);
+      --primary-foreground: oklch(0.17 0.012 70);
+
+      --secondary:            oklch(0.28 0.012 70);
+      --secondary-foreground: oklch(0.92 0.006 85);
+
+      --muted:              oklch(0.24 0.012 70);
+      --muted-foreground:   oklch(0.70 0.012 70);
+
+      --accent:             oklch(0.30 0.03 75);
+      --accent-foreground:  oklch(0.92 0.006 85);
+
+      --destructive: oklch(0.65 0.16 25);
+      --success:     oklch(0.65 0.10 155);
+      --warning:     oklch(0.75 0.12 75);
+
+      --border:        oklch(0.30 0.012 80);
+      --border-strong: oklch(0.42 0.012 75);
+      --input:         oklch(0.28 0.012 80);
+      --ring:          oklch(0.66 0.08 165);
+
+      color-scheme: dark;
+    }
+  }
+
+  /* Font size variants */
+  html[data-font-size="sm"] {
+    --font-size-body: 0.9375rem;     /* 15px */
+  }
+  html[data-font-size="md"] {
+    --font-size-body: 1.0625rem;     /* 17px */
+  }
+  html[data-font-size="lg"] {
+    --font-size-body: 1.1875rem;     /* 19px */
+  }
+  html[data-font-size="xl"] {
+    --font-size-body: 1.3125rem;     /* 21px */
+  }
+
+  /* Line length variants */
+  html[data-line-length="narrow"] {
+    --max-line-length: 58ch;
+  }
+  html[data-line-length="wide"] {
+    --max-line-length: 78ch;
+  }
+
+  /* Spacing variants */
+  html[data-spacing="cozy"] {
+    --section-spacing: 0.8em;
+    --line-height-body: 1.6;
+  }
+  html[data-spacing="comfortable"] {
+    --section-spacing: 1.1em;
+    --line-height-body: 1.75;
+  }
+  html[data-spacing="spacious"] {
+    --section-spacing: 1.5em;
+    --line-height-body: 1.9;
+  }
+
+  /* Focus mode — hides chrome, widens content (only on lesson pages) */
+  html[data-focus-mode] {
+    --max-line-length: 78ch;
+  }
+  html[data-focus-mode] .site-header,
+  html[data-focus-mode] .site-footer {
+    display: none;
+  }
+  html[data-focus-mode] .lesson-toc-rail {
+    opacity: 0.3;
+    transition: opacity 0.2s ease;
+  }
+  html[data-focus-mode] .lesson-toc-rail:hover,
+  html[data-focus-mode] .lesson-toc-rail:focus-within {
+    opacity: 1;
+  }
+  html[data-focus-mode] .focus-dimmed {
+    opacity: 0.4;
+    transition: opacity 0.2s ease;
+  }
+  html[data-focus-mode] .focus-dimmed:hover,
+  html[data-focus-mode] .focus-dimmed:focus-within {
+    opacity: 1;
+  }
+
+  html {
+    color-scheme: light;
+    font-family: theme("fontFamily.sans");
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--foreground);
+  }
+}
+
+@layer components {
+  /* Small mono uppercase label — used everywhere for chips/eyebrows */
+  .label-mono {
+    font-family: theme("fontFamily.mono");
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  /* Reading-comfort markdown — long-form lesson body */
+  .prose-lesson {
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    color: var(--foreground);
+    max-width: var(--max-line-length);
+  }
+  .prose-lesson > * + * { margin-top: var(--section-spacing); }
+  .prose-lesson h1 {
+    font-family: theme("fontFamily.serif");
+    font-size: 2.4rem;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-top: 1.4em;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  .prose-lesson h2 {
+    font-family: theme("fontFamily.serif");
+    font-size: 1.6rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-top: 2em;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  .prose-lesson h3 {
+    font-family: theme("fontFamily.sans");
+    font-size: 0.82rem;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    margin-top: 2em;
+    font-weight: 600;
+  }
+  .prose-lesson h4 {
+    font-family: theme("fontFamily.sans");
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1.6em;
+    color: var(--foreground);
+  }
+  .prose-lesson p { color: var(--foreground); }
+  .prose-lesson a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .prose-lesson strong { color: var(--foreground); font-weight: 600; }
+  .prose-lesson em { font-style: italic; }
+  .prose-lesson ul, .prose-lesson ol { padding-left: 1.4em; }
+  .prose-lesson ul { list-style: none; }
+  .prose-lesson ul > li { position: relative; padding-left: 0.2em; }
+  .prose-lesson ul > li::before {
+    content: "·";
+    position: absolute;
+    left: -1em;
+    color: var(--muted-foreground);
+    font-weight: 700;
+  }
+  .prose-lesson ol { list-style: decimal; }
+  .prose-lesson ol > li::marker {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-lesson li + li { margin-top: 0.5em; }
+  .prose-lesson li > p { margin-top: 0; }
+  .prose-lesson blockquote {
+    border-left: 3px solid var(--primary);
+    padding: 0.2em 0 0.2em 1.2em;
+    font-style: italic;
+    color: var(--muted-foreground);
+    background: var(--surface);
+    border-radius: 0 6px 6px 0;
+  }
+  .prose-lesson code {
+    font-family: theme("fontFamily.mono");
+    font-size: 0.86em;
+    background: var(--surface-2);
+    padding: 0.12em 0.42em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+  .prose-lesson pre {
+    font-family: theme("fontFamily.mono");
+    font-size: 0.86rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1em 1.2em;
+    overflow-x: auto;
+    line-height: 1.7;
+    color: var(--foreground);
+  }
+  .prose-lesson pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+  .prose-lesson table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: block;
+  }
+  .prose-lesson th, .prose-lesson td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.7em 1em;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-lesson tr:last-child td { border-bottom: none; }
+  .prose-lesson th {
+    font-weight: 600;
+    color: var(--muted-foreground);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--surface);
+  }
+  .prose-lesson hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.4em 0;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty  { text-wrap: pretty; }
+}
+
+/* US-A4: Mobile typography pass — legibility at 375px */
+@media (max-width: 640px) {
+  /* Heading sizes: h1 ≤ 28px, h2 ≤ 22px on mobile */
+  .prose-lesson h1 {
+    font-size: 1.75rem;          /* 28px */
+    margin-top: 1.2em;
+  }
+  .prose-lesson h2 {
+    font-size: 1.375rem;         /* 22px */
+    margin-top: 1.6em;
+  }
+  .prose-lesson h3 {
+    font-size: 0.75rem;          /* 12px */
+  }
+
+  /* Code blocks: ensure horizontal scroll, no page overflow */
+  .prose-lesson pre {
+    max-width: calc(100vw - 2.5rem);   /* viewport minus padding */
+    padding: 0.9em 1em;
+    font-size: 0.8rem;
+  }
+
+  /* Tables: horizontal scroll wrapper */
+  .prose-lesson table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: calc(100vw - 2.5rem);
+  }
+
+  /* Blockquotes: tighter padding */
+  .prose-lesson blockquote {
+    padding-left: 0.9em;
+  }
+}
+
+/* Tap targets: minimum 44px for interactive elements */
+@layer components {
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .tap-target-inline {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * Print styles
+ *
+ * Goal: a lesson prints as a clean reading copy. No nav, no TOC sidebar, no
+ * focus-mode / mark-complete chrome. Code wraps. Body stays serif. Force light
+ * palette so dark-mode users still get a readable print.
+ * -------------------------------------------------------------------------- */
+@media print {
+  :root,
+  html[data-theme="dark"],
+  html[data-theme="system"] {
+    --background: #ffffff !important;
+    --foreground: #1a1a1a !important;
+    --muted-foreground: #4a4a4a !important;
+    --border: #d4d4d8 !important;
+    --border-strong: #a1a1aa !important;
+    --surface: #ffffff !important;
+    --card: #ffffff !important;
+    --secondary: #f4f4f5 !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+  }
+
+  .site-header,
+  .site-footer,
+  .lesson-toc-rail,
+  [aria-label="Related lessons"],
+  nav[aria-label="On this page"] {
+    display: none !important;
+  }
+
+  article {
+    max-width: none !important;
+  }
+  article .max-w-3xl {
+    max-width: none !important;
+  }
+
+  pre,
+  code {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    background: #f4f4f5 !important;
+    color: #1a1a1a !important;
+    border: 1px solid #e4e4e7 !important;
+  }
+  pre {
+    page-break-inside: avoid;
+  }
+
+  h1 {
+    font-size: 24pt !important;
+    line-height: 1.15 !important;
+  }
+  h2 {
+    font-size: 16pt !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 13pt !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  p,
+  li {
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Show the URL behind external links so the reader can find them on paper. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #4a4a4a;
+  }
+  a {
+    color: #1a1a1a !important;
+    text-decoration: underline !important;
+  }
+
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+}

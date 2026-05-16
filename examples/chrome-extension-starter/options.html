@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Canned Responses — Options</title>
+  <style>
+    :root { color-scheme: light dark; font: 15px/1.5 -apple-system, system-ui, sans-serif; }
+    body { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: 20px; }
+    .phrase-row {
+      display: grid; grid-template-columns: 1fr 2fr auto;
+      gap: 8px; margin-bottom: 8px; align-items: start;
+    }
+    input, textarea {
+      padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit;
+    }
+    textarea { min-height: 60px; resize: vertical; }
+    button {
+      padding: 6px 12px; border: 1px solid #ccc; border-radius: 6px;
+      background: transparent; cursor: pointer; font: inherit;
+    }
+    button.primary { background: #1a73e8; color: white; border-color: #1a73e8; }
+    .row-actions { display: flex; flex-direction: column; gap: 4px; }
+    .toolbar { margin-top: 16px; display: flex; gap: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Canned Responses — Phrases</h1>
+  <p>Click "Save" after editing. Phrases sync across all Chrome windows where you're signed in.</p>
+  <div id="phrases"></div>
+  <div class="toolbar">
+    <button id="add">+ Add phrase</button>
+    <button id="save" class="primary">Save all</button>
+    <span id="status" style="color: #666; align-self: center;"></span>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

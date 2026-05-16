@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aqua Swim School — Free trial for kids 4-12</title>
+<meta name="description" content="Small-group swim lessons for kids 4-12 in Dubai. Book a free trial in 60 seconds.">
+<meta property="og:title" content="Aqua Swim School — Dubai">
+<meta property="og:description" content="Small-group lessons. Patient coaches. First lesson on us.">
+<style>
+:root {
+  --bg: #fefcf7;
+  --ink: #1a2942;
+  --accent: #2a7fc5;
+  --accent-strong: #1f5d92;
+  --muted: #5c6b80;
+  --sand: #e8dec7;
+  --card: #ffffff;
+  --radius: 14px;
+  font-size: 17px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-strong); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 940px; margin: 0 auto; padding: 0 22px; }
+
+/* HEADER */
+header { padding: 18px 0; }
+.brand { font-weight: 700; letter-spacing: 0.5px; font-size: 18px; }
+.brand .dot { color: var(--accent); }
+
+/* HERO */
+.hero {
+  padding: 56px 0 72px;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--sand) 100%);
+}
+.hero h1 {
+  font-size: clamp(32px, 5.4vw, 52px);
+  line-height: 1.1;
+  margin: 0 0 18px 0;
+  letter-spacing: -0.01em;
+}
+.hero p.lede {
+  font-size: clamp(18px, 2.4vw, 22px);
+  color: var(--muted);
+  max-width: 640px;
+  margin: 0 0 28px 0;
+}
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-size: 17px;
+  box-shadow: 0 6px 16px rgba(42, 127, 197, 0.25);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+.cta:hover {
+  background: var(--accent-strong);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(42, 127, 197, 0.35);
+}
+.cta-note { display: block; color: var(--muted); margin-top: 10px; font-size: 14px; }
+
+/* SECTIONS */
+section { padding: 64px 0; }
+section h2 {
+  font-size: clamp(26px, 3.6vw, 34px);
+  margin: 0 0 32px 0;
+  letter-spacing: -0.01em;
+}
+
+/* BENEFITS */
+.benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.benefit {
+  background: var(--card);
+  padding: 26px 24px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.benefit h3 { margin: 0 0 8px 0; font-size: 19px; }
+.benefit p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* COACH */
+.coach { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: start; }
+.coach-photo {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: var(--sand);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; color: var(--accent-strong);
+}
+.coach h3 { margin: 0 0 4px 0; }
+.coach .role { color: var(--muted); margin-bottom: 12px; }
+
+/* CONTACT */
+.contact-form {
+  background: var(--card);
+  padding: 32px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(0,0,0,0.06);
+  max-width: 540px;
+}
+label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+input, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d4dae3;
+  border-radius: 10px;
+  font: inherit;
+  margin-bottom: 16px;
+  background: white;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(42, 127, 197, 0.18);
+}
+button[type="submit"] {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 36px 0;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .hero { padding: 40px 0 48px; }
+  section { padding: 48px 0; }
+  .coach { grid-template-columns: 1fr; text-align: center; }
+  .coach-photo { margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="brand">Aqua<span class="dot">.</span></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <h1>Small-group swim lessons<br>for kids 4-12 in Dubai.</h1>
+    <p class="lede">Patient coaches. Pool right by Marina. First lesson is on us — see if your kid loves it before committing.</p>
+    <a class="cta" href="#contact">Book a free trial</a>
+    <small class="cta-note">Takes 60 seconds · No card needed</small>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <h2>Why parents pick Aqua</h2>
+    <div class="benefits">
+      <div class="benefit">
+        <h3>Max 4 kids per coach</h3>
+        <p>Real attention, real progress. No "blow bubbles in a row of 12" classes.</p>
+      </div>
+      <div class="benefit">
+        <h3>Patient with nervous kids</h3>
+        <p>Our coaches are trained to work with kids who've had a bad swim experience.</p>
+      </div>
+      <div class="benefit">
+        <h3>Heated indoor pool</h3>
+        <p>Year-round lessons. Lessons don't get cancelled by Dubai's "two cold weeks."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--sand);">
+  <div class="container">
+    <h2>Meet Coach Mira</h2>
+    <div class="coach">
+      <div class="coach-photo">M</div>
+      <div>
+        <h3>Mira Khoury</h3>
+        <div class="role">Head coach · 9 years teaching · Former competitive swimmer</div>
+        <p>Mira has taught kids who were terrified of water and kids who wanted to race. Her favorite moment is the first time a nervous kid lets go of the wall.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>Book your free trial</h2>
+    <form class="contact-form" action="https://formspree.io/f/yourFormId" method="POST">
+      <label for="parent-name">Your name</label>
+      <input id="parent-name" name="parent_name" type="text" required>
+      <label for="child-name">Child's name and age</label>
+      <input id="child-name" name="child_name" type="text" required placeholder="e.g., Layla, 6">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+      <label for="message">Anything we should know? (optional)</label>
+      <textarea id="message" name="message" rows="3" placeholder="Has she/he swum before? Any concerns?"></textarea>
+      <button type="submit">Send — we reply within 24h</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Aqua Swim School · Marina, Dubai · hello@example.com
+  </div>
+</footer>
+
+</body>
+</html>

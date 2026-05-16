@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Canned Responses</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font: 14px/1.4 -apple-system, system-ui, sans-serif;
+    }
+    body { margin: 0; padding: 12px; width: 320px; background: white; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #1e1e1e; color: #e0e0e0; }
+    }
+    h1 { font-size: 14px; margin: 0 0 10px 0; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { margin: 0; }
+    button.phrase {
+      display: block; width: 100%; text-align: left;
+      background: transparent; border: 1px solid #ccc; border-radius: 6px;
+      padding: 8px 10px; margin-bottom: 6px; cursor: pointer; font: inherit;
+      transition: background 0.15s;
+    }
+    button.phrase:hover { background: rgba(0,0,0,0.04); }
+    @media (prefers-color-scheme: dark) {
+      button.phrase { border-color: #444; color: #e0e0e0; }
+      button.phrase:hover { background: rgba(255,255,255,0.06); }
+    }
+    button.phrase:active { transform: scale(0.98); }
+    .label { font-weight: 600; }
+    .preview { color: #666; font-size: 12px; margin-top: 2px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (prefers-color-scheme: dark) {
+      .preview { color: #999; }
+    }
+    .options-link { display: block; margin-top: 10px; font-size: 12px; color: #1a73e8; }
+    .toast {
+      position: fixed; bottom: 12px; left: 12px; right: 12px;
+      background: #323232; color: white; padding: 10px 14px;
+      border-radius: 6px; font-size: 13px; text-align: center;
+      animation: slideUp 0.2s ease-out;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Pick a phrase</h1>
+  <ul id="phrase-list">
+    <li>
+      <button class="phrase" data-text="Thanks for reaching out! I'd be happy to discuss this project. Could you share more details about your timeline and specific requirements?">
+        <div class="label">Initial response</div>
+        <div class="preview">Thanks for reaching out! I'd be happy to discuss...</div>
+      </button>
+    </li>
+    <li>
+      <button class="phrase" data-text="Great question! Let me check on that and get back to you within 24 hours with a detailed answer.">
+        <div class="label">Need to research</div>
+        <div class="preview">Great question! Let me check on that and get back...</div>
+      </button>
+    </li>
+    <li>
+      <button class="phrase" data-text="The project is complete and ready for your review. Please let me know if you'd like any adjustments, or feel free to approve and close the milestone. Looking forward to your feedback!">
+        <div class="label">Milestone complete</div>
+        <div class="preview">The project is complete and ready for your review...</div>
+      </button>
+    </li>
+  </ul>
+  <a class="options-link" href="#" id="open-options">Manage phrases &rarr;</a>
+
+  <script>
+    // Mock behavior for the preview
+    document.querySelectorAll('.phrase').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.text;
+        // Show a toast message instead of actually inserting
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = 'Copied: "' + text.slice(0, 30) + '..."';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 1500);
+      });
+    });
+
+    document.getElementById('open-options').addEventListener('click', (e) => {
+      e.preventDefault();
+      // In the preview, we dispatch a custom event the parent can listen for
+      window.parent.postMessage({ action: 'openOptions' }, '*');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "spidey": {
+      "source": "aaarnv/claude-skills",
+      "sourceType": "github",
+      "skillPath": "spidey/SKILL.md",
+      "computedHash": "171f77522be771b7e75349039f93af4f464b3da13b5b0693459229ada02c7d78"
+    }
+  }
+}

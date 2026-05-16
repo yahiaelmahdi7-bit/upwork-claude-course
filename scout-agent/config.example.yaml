@@ -1,0 +1,58 @@
+# Upwork Scout Agent — configuration
+# Copy this file to config.yaml and fill in the secrets.
+# config.yaml is gitignored.
+
+# ─── Feeds ────────────────────────────────────────────────────────────────────
+# Add 1-4 Upwork RSS feed URLs you generated from saved searches (Lesson 6.2).
+# These contain a securityToken — treat as secret.
+feeds:
+  - "https://www.upwork.com/ab/feed/jobs/rss?REPLACE_ME"
+  # - "https://www.upwork.com/ab/feed/jobs/rss?REPLACE_ME_SECOND"
+
+# ─── Filters (hard pass/fail) ─────────────────────────────────────────────────
+filters:
+  # Skip if the job description contains any of these (case-insensitive)
+  exclude_keywords:
+    - "wordpress"
+    - "elementor"
+    - "long-term commitment"
+    - "full-time only"
+
+  # Require at least one of these in the job (skip if none match). Empty = no requirement.
+  required_keywords: []
+
+  # Skip if the stated budget is below this number (USD). 0 = no minimum.
+  min_budget: 100
+
+  # Skip if the job was posted more than N hours ago.
+  max_age_hours: 36
+
+# ─── Scoring ──────────────────────────────────────────────────────────────────
+# Score range is 0-80 (8 dimensions × 10).
+# Score < apply_threshold → no proposal drafted (just listed in digest as "skipped").
+apply_threshold: 56
+
+# Skip the digest entirely if no job scores ≥ this. Useful for "show me nothing today" days.
+digest_min_top_score: 40
+
+# ─── Claude ───────────────────────────────────────────────────────────────────
+# How the scout invokes Claude. Two modes:
+#   "code"  → uses your local Claude Code subscription (recommended for Max users)
+#   "api"   → uses the Anthropic API with ANTHROPIC_API_KEY env var
+claude_mode: "code"
+
+# Model to use when claude_mode == "api"
+claude_api_model: "claude-haiku-4-5-20251001"  # Haiku is fine for scoring; Sonnet for drafting
+
+# ─── Email digest ─────────────────────────────────────────────────────────────
+email:
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  smtp_user: "you@example.com"
+  smtp_pass: "REPLACE_ME_APP_PASSWORD"  # Gmail App Password — never your real password
+  recipient: "you@example.com"
+  subject_prefix: "[Scout]"
+
+# ─── Volume guard ─────────────────────────────────────────────────────────────
+# Hard cap on jobs processed per run. Prevents accidental billing surprises.
+max_jobs_per_run: 40

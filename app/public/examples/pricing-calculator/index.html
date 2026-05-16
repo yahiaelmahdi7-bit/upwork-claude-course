@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pricing Calculator</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --border: #e5e3dc;
+    --border-strong: #d1cfc4;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #ea580c;
+    --accent-soft: #fed7aa;
+    --accent-ink: #7c2d12;
+    --serif: "Iowan Old Style", "Charter", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.5 -apple-system, "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 32px 20px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: 32px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 32px; }
+  .layout { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  section.card h2 {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+
+  /* Plans */
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .plan {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+  .plan:hover { border-color: var(--border-strong); }
+  .plan.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .plan input { position: absolute; opacity: 0; pointer-events: none; }
+  .plan .name { font-weight: 600; font-size: 15px; }
+  .plan .desc { color: var(--muted); font-size: 12px; margin: 4px 0 8px; min-height: 32px; }
+  .plan .price { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+  .plan .price small { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+  .badge {
+    position: absolute;
+    top: -8px; right: 10px;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Addons */
+  .addon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .addon:last-child { border-bottom: none; }
+  .addon .label { display: flex; align-items: center; gap: 10px; }
+  .addon input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+  .addon .meta { line-height: 1.3; }
+  .addon .meta .name { font-weight: 500; font-size: 14px; }
+  .addon .meta .desc { color: var(--muted); font-size: 12px; }
+  .addon .price { font-family: var(--mono); font-size: 14px; color: var(--ink); }
+
+  /* Seats */
+  .seats { display: flex; align-items: center; gap: 12px; }
+  .seats button {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .seats button:hover { background: #f3f3ee; }
+  .seats .count {
+    font-family: var(--serif);
+    font-size: 24px;
+    min-width: 40px;
+    text-align: center;
+  }
+  .seats .price-per { color: var(--muted); font-size: 13px; }
+
+  /* Billing toggle */
+  .billing { display: inline-flex; background: #f3f3ee; padding: 4px; border-radius: 10px; margin-bottom: 16px; }
+  .billing label { cursor: pointer; padding: 6px 14px; border-radius: 7px; font-size: 13px; transition: background 0.15s; }
+  .billing input { display: none; }
+  .billing input:checked + label { background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.08); font-weight: 500; }
+  .save-pill {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    margin-left: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Summary */
+  .summary { position: sticky; top: 24px; }
+  .summary .selected-plan {
+    font-family: var(--serif);
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .summary .line {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .summary .line .name { color: var(--ink); }
+  .summary .line .price { font-family: var(--mono); color: var(--muted); }
+  .summary .total {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .summary .total .label { font-size: 13px; color: var(--muted); }
+  .summary .total .amount {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .summary .total small { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .summary .annual-hint { color: var(--muted); font-size: 12px; margin-top: 4px; text-align: right; }
+
+  button.cta {
+    appearance: none;
+    background: var(--accent);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: background 0.15s;
+  }
+  button.cta:hover { background: #c2410c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pricing Calculator</h1>
+  <p class="sub">Pick a plan, add what you need, see the total update live.</p>
+
+  <div class="layout">
+    <div>
+      <div class="billing">
+        <input type="radio" name="cycle" id="cycle-monthly" value="monthly" checked />
+        <label for="cycle-monthly">Monthly</label>
+        <input type="radio" name="cycle" id="cycle-annual" value="annual" />
+        <label for="cycle-annual">Annual <span class="save-pill">Save 20%</span></label>
+      </div>
+
+      <section class="card">
+        <h2>Plan</h2>
+        <div class="plans" id="plans"></div>
+      </section>
+
+      <section class="card" style="margin-top:20px;">
+        <h2>Team seats</h2>
+        <div class="seats">
+          <button id="seats-minus" type="button" aria-label="Remove seat">−</button>
+          <span class="count" id="seats-count">1</span>
+          <button id="seats-plus" type="button" aria-label="Add seat">+</button>
+          <span class="price-per" id="seats-meta">First seat included · $0 extra</span>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:20px;">
+        <h2>Add-ons</h2>
+        <div id="addons"></div>
+      </section>
+    </div>
+
+    <aside class="card summary">
+      <h2>Summary</h2>
+      <div class="selected-plan" id="s-plan">—</div>
+
+      <div id="s-lines"></div>
+
+      <div class="total">
+        <span class="label">Total</span>
+        <span><span class="amount" id="s-amount">$0</span><small id="s-cycle">/mo</small></span>
+      </div>
+      <div class="annual-hint" id="s-annual-hint" hidden></div>
+
+      <button class="cta" id="cta">Get started →</button>
+    </aside>
+  </div>
+</div>
+
+<script>
+  // ─── Configure your offer here ─────────────────────────────────────
+  const PLANS = [
+    {
+      id: "starter",
+      name: "Starter",
+      desc: "Try the basics. Solo or hobby use.",
+      monthly: 19,
+      seatPriceMonthly: 0,        // first seat included
+      seatsIncluded: 1,
+      extraSeatMonthly: 0,        // no team feature
+    },
+    {
+      id: "pro",
+      name: "Pro",
+      desc: "Most teams pick this. More seats, more features.",
+      monthly: 49,
+      seatsIncluded: 3,
+      extraSeatMonthly: 12,
+      badge: "Most popular",
+    },
+    {
+      id: "scale",
+      name: "Scale",
+      desc: "Higher limits, priority support, audit logs.",
+      monthly: 149,
+      seatsIncluded: 10,
+      extraSeatMonthly: 8,
+    },
+  ];
+
+  const ADDONS = [
+    { id: "custom-domain",   name: "Custom domain",   desc: "Use yourdomain.com instead of *.app", monthly: 5 },
+    { id: "priority-support",name: "Priority support",desc: "Same-day responses, dedicated channel", monthly: 25 },
+    { id: "white-label",     name: "White-label",     desc: "Remove our branding from client deliverables", monthly: 40 },
+    { id: "extra-storage",   name: "+100 GB storage", desc: "On top of the plan's default storage",  monthly: 8 },
+  ];
+
+  const ANNUAL_DISCOUNT = 0.20; // 20% off annual
+
+  // ─── State ─────────────────────────────────────────────────────────
+  const state = {
+    planId: "pro",
+    seats: 3,
+    addons: new Set(),
+    cycle: "monthly",
+  };
+
+  // ─── DOM helpers ───────────────────────────────────────────────────
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => "$" + Math.round(n * 100) / 100;
+  const fmtInt = (n) => "$" + Math.round(n);
+
+  function activePlan() {
+    return PLANS.find(p => p.id === state.planId) || PLANS[0];
+  }
+
+  function renderPlans() {
+    const container = $("plans");
+    container.innerHTML = "";
+    for (const p of PLANS) {
+      const div = document.createElement("label");
+      div.className = "plan" + (p.id === state.planId ? " active" : "");
+      div.innerHTML = `
+        ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+        <input type="radio" name="plan" value="${p.id}" ${p.id === state.planId ? "checked" : ""} />
+        <div class="name">${p.name}</div>
+        <div class="desc">${p.desc}</div>
+        <div class="price">${fmtInt(monthlyDisplayPrice(p))}<small>/mo</small></div>
+      `;
+      div.addEventListener("click", () => {
+        state.planId = p.id;
+        // clamp seats to plan's included count if dropping down
+        if (state.seats < activePlan().seatsIncluded) state.seats = activePlan().seatsIncluded;
+        renderAll();
+      });
+      container.appendChild(div);
+    }
+  }
+
+  function monthlyDisplayPrice(plan) {
+    // Shown on plan card — base monthly price (no addons, no extra seats), with annual discount baked in.
+    const m = state.cycle === "annual" ? plan.monthly * (1 - ANNUAL_DISCOUNT) : plan.monthly;
+    return m;
+  }
+
+  function renderAddons() {
+    const container = $("addons");
+    container.innerHTML = "";
+    for (const a of ADDONS) {
+      const row = document.createElement("label");
+      row.className = "addon";
+      row.innerHTML = `
+        <div class="label">
+          <input type="checkbox" data-addon="${a.id}" ${state.addons.has(a.id) ? "checked" : ""} />
+          <div class="meta">
+            <div class="name">${a.name}</div>
+            <div class="desc">${a.desc}</div>
+          </div>
+        </div>
+        <div class="price">+${fmtInt(state.cycle === "annual" ? a.monthly * (1 - ANNUAL_DISCOUNT) : a.monthly)}/mo</div>
+      `;
+      row.querySelector("input").addEventListener("change", (e) => {
+        if (e.target.checked) state.addons.add(a.id);
+        else state.addons.delete(a.id);
+        renderSummary();
+      });
+      container.appendChild(row);
+    }
+  }
+
+  function renderSeats() {
+    const plan = activePlan();
+    $("seats-count").textContent = state.seats;
+    if (plan.extraSeatMonthly === 0) {
+      $("seats-meta").textContent = `Single-seat plan (${plan.name}). Upgrade to add teammates.`;
+    } else if (state.seats <= plan.seatsIncluded) {
+      $("seats-meta").textContent = `${plan.seatsIncluded} seats included · adding teammates beyond ${plan.seatsIncluded} costs ${fmtInt(seatRate(plan))}/seat/mo`;
+    } else {
+      const extra = state.seats - plan.seatsIncluded;
+      $("seats-meta").textContent = `${extra} extra seat${extra === 1 ? "" : "s"} × ${fmtInt(seatRate(plan))}/mo each`;
+    }
+  }
+
+  function seatRate(plan) {
+    return state.cycle === "annual"
+      ? plan.extraSeatMonthly * (1 - ANNUAL_DISCOUNT)
+      : plan.extraSeatMonthly;
+  }
+
+  function renderSummary() {
+    const plan = activePlan();
+    const cycleMultiplier = state.cycle === "annual" ? (1 - ANNUAL_DISCOUNT) : 1;
+    $("s-plan").textContent = plan.name;
+
+    let lines = [];
+    const planMonthly = plan.monthly * cycleMultiplier;
+    lines.push({ name: `${plan.name} plan`, price: planMonthly });
+
+    if (plan.extraSeatMonthly > 0 && state.seats > plan.seatsIncluded) {
+      const extra = state.seats - plan.seatsIncluded;
+      const seatTotal = extra * plan.extraSeatMonthly * cycleMultiplier;
+      lines.push({ name: `${extra} extra seat${extra === 1 ? "" : "s"}`, price: seatTotal });
+    }
+
+    for (const a of ADDONS) {
+      if (state.addons.has(a.id)) {
+        lines.push({ name: a.name, price: a.monthly * cycleMultiplier });
+      }
+    }
+
+    const total = lines.reduce((s, l) => s + l.price, 0);
+
+    $("s-lines").innerHTML = lines.map(l => `
+      <div class="line">
+        <span class="name">${l.name}</span>
+        <span class="price">${fmt(l.price)}/mo</span>
+      </div>
+    `).join("");
+
+    $("s-amount").textContent = fmtInt(total);
+    $("s-cycle").textContent = "/mo";
+    if (state.cycle === "annual") {
+      const annual = total * 12;
+      $("s-annual-hint").hidden = false;
+      $("s-annual-hint").textContent = `Billed annually: ${fmtInt(annual)}/yr`;
+    } else {
+      $("s-annual-hint").hidden = true;
+    }
+  }
+
+  function renderAll() {
+    renderPlans();
+    renderSeats();
+    renderAddons();
+    renderSummary();
+  }
+
+  // ─── Wire up controls ──────────────────────────────────────────────
+  $("seats-plus").addEventListener("click", () => {
+    state.seats += 1;
+    renderAll();
+  });
+  $("seats-minus").addEventListener("click", () => {
+    const min = activePlan().seatsIncluded;
+    if (state.seats > min) {
+      state.seats -= 1;
+      renderAll();
+    }
+  });
+  document.querySelectorAll('input[name="cycle"]').forEach(r => {
+    r.addEventListener("change", (e) => {
+      state.cycle = e.target.value;
+      renderAll();
+    });
+  });
+  $("cta").addEventListener("click", () => {
+    // Replace with your real CTA — checkout, demo booking, contact form.
+    alert(`Selected: ${activePlan().name}, ${state.seats} seat(s), ${state.cycle}\nAdd-ons: ${Array.from(state.addons).join(", ") || "none"}`);
+  });
+
+  renderAll();
+</script>
+</body>
+</html>

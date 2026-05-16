@@ -1,0 +1,38 @@
+# Node / Vite
+node_modules/
+app/dist/
+app/.vite/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Large media — will be wired into MODULE_MEDIA but hosted off-repo as modules land
+# (Module 0 audio is small enough to commit; modules 1-9 videos will be large.)
+# Uncomment when modules 1+ land:
+# app/public/videos/
+# app/public/audio/
+
+# TypeScript build cache
+app/tsconfig.app.tsbuildinfo
+app/tsconfig.node.tsbuildinfo
+
+# Local-only tooling — kept OUT of the public repo:
+# .claude/  — Claude Code session state (locks, schedules)
+# .ralph/   — autonomous loop machinery (specs, watchdog, morning report)
+# .ralphrc  — local Ralph config
+# .agents/  — third-party AI skills (re-fetchable via skills-lock.json)
+.claude/
+.ralph/
+.ralphrc
+.agents/

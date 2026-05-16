@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CSV Cleaner</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --border: #e5e3dc;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #16a34a;
+    --accent-soft: #dcfce7;
+    --danger: #dc2626;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Charter", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.5 -apple-system, "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 24px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: 28px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: 1fr 280px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  textarea {
+    width: 100%;
+    height: 280px;
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    resize: vertical;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .panel h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 12px; }
+  .opt { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; }
+  .opt input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+  .opt span { font-size: 14px; }
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  label.field { display: block; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 8px; }
+  button {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  button:hover { background: #f3f3ee; }
+  button.primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  button.primary:hover { background: #15803d; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .stats {
+    display: flex;
+    gap: 16px;
+    margin: 12px 0;
+    padding: 12px 16px;
+    background: var(--accent-soft);
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #14532d;
+    flex-wrap: wrap;
+  }
+  .stats b { font-weight: 600; font-family: var(--mono); }
+  .err {
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: var(--danger);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 12px 0;
+  }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  details { margin-top: 12px; font-size: 13px; }
+  details summary { cursor: pointer; color: var(--muted); padding: 4px 0; }
+  details pre { font-family: var(--mono); font-size: 12px; background: #f3f3ee; padding: 10px; border-radius: 6px; overflow: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CSV Cleaner</h1>
+  <p class="sub">Paste a CSV → choose what to clean → download the result.</p>
+
+  <div class="grid">
+    <div>
+      <label class="field" for="input">Input CSV</label>
+      <textarea id="input" placeholder="name,email,phone&#10;  Jane Doe ,JANE@example.com,(555) 123-4567&#10;john Smith,john@example.com,555.123.4567&#10;Jane Doe,jane@example.com ,5551234567"></textarea>
+      <div class="actions">
+        <button id="paste-sample">Load sample data</button>
+        <button id="clear">Clear</button>
+      </div>
+
+      <div id="stats" class="stats" hidden></div>
+      <div id="err" class="err" hidden></div>
+
+      <label class="field" for="output">Cleaned CSV</label>
+      <textarea id="output" readonly placeholder="Click Clean to populate."></textarea>
+      <div class="actions">
+        <button id="clean" class="primary">Clean CSV</button>
+        <button id="download" disabled>Download cleaned.csv</button>
+        <button id="copy" disabled>Copy to clipboard</button>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <h2>Cleaning options</h2>
+      <label class="opt"><input type="checkbox" id="trim" checked /><span>Trim whitespace from every cell</span></label>
+      <label class="opt"><input type="checkbox" id="lower-emails" checked /><span>Lowercase email columns</span></label>
+      <label class="opt"><input type="checkbox" id="normalize-phones" checked /><span>Normalize phone numbers (digits only)</span></label>
+      <label class="opt"><input type="checkbox" id="drop-empty" checked /><span>Drop rows where every cell is empty</span></label>
+      <label class="opt"><input type="checkbox" id="dedupe" /><span>Remove duplicate rows</span></label>
+
+      <label class="field" for="dedupe-col">Dedupe by column (optional)</label>
+      <select id="dedupe-col" disabled>
+        <option value="">— all columns —</option>
+      </select>
+      <div class="hint">Pick a column to dedupe on (e.g. email). Default: full-row match.</div>
+
+      <details>
+        <summary>What this catches</summary>
+        <pre>· "  Jane Doe  " → "Jane Doe"
+· "JANE@example.com" → "jane@example.com"
+· "(555) 123-4567" → "5551234567"
+· duplicate jane@example.com rows → one
+· blank trailing rows → dropped</pre>
+      </details>
+    </aside>
+  </div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  const SAMPLE = `name,email,phone,company
+  Jane Doe ,JANE@example.com,(555) 123-4567,Acme Co
+john Smith,john@example.com,555.123.4567,Beta Inc
+Jane Doe,jane@example.com ,5551234567,Acme Co
+,,,
+Mary Lee, mary@EXAMPLE.com , 555-987-6543 ,Gamma LLC`;
+
+  $("paste-sample").addEventListener("click", () => {
+    $("input").value = SAMPLE;
+    populateDedupeCol();
+  });
+
+  $("clear").addEventListener("click", () => {
+    $("input").value = "";
+    $("output").value = "";
+    $("stats").hidden = true;
+    $("err").hidden = true;
+    $("download").disabled = true;
+    $("copy").disabled = true;
+  });
+
+  $("input").addEventListener("input", populateDedupeCol);
+
+  $("dedupe").addEventListener("change", (e) => {
+    $("dedupe-col").disabled = !e.target.checked;
+  });
+
+  function parseCSV(text) {
+    // Minimal RFC-4180-ish parser. Handles quoted fields, doubled-quote escapes.
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; }
+          else { inQuotes = false; }
+        } else { cell += c; }
+      } else {
+        if (c === '"') { inQuotes = true; }
+        else if (c === ",") { row.push(cell); cell = ""; }
+        else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+        else if (c === "\r") { /* skip */ }
+        else { cell += c; }
+      }
+    }
+    if (cell.length > 0 || row.length > 0) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  function toCSV(rows) {
+    return rows.map(r => r.map(cell => {
+      if (/[",\n\r]/.test(cell)) {
+        return '"' + cell.replace(/"/g, '""') + '"';
+      }
+      return cell;
+    }).join(",")).join("\n");
+  }
+
+  function populateDedupeCol() {
+    const text = $("input").value.trim();
+    const sel = $("dedupe-col");
+    sel.innerHTML = '<option value="">— all columns —</option>';
+    if (!text) return;
+    try {
+      const rows = parseCSV(text);
+      if (!rows.length) return;
+      const header = rows[0];
+      header.forEach((col, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = col.trim() || `Column ${i + 1}`;
+        sel.appendChild(opt);
+      });
+    } catch (e) {
+      // ignore until clean
+    }
+  }
+
+  function clean() {
+    $("err").hidden = true;
+    const raw = $("input").value;
+    if (!raw.trim()) {
+      showError("Paste some CSV data first.");
+      return;
+    }
+
+    let rows;
+    try {
+      rows = parseCSV(raw);
+    } catch (e) {
+      showError("Could not parse CSV: " + e.message);
+      return;
+    }
+    if (rows.length < 2) {
+      showError("Need at least a header row and one data row.");
+      return;
+    }
+
+    const header = rows[0];
+    let data = rows.slice(1);
+    const beforeCount = data.length;
+
+    const trim = $("trim").checked;
+    const lowerEmails = $("lower-emails").checked;
+    const normalizePhones = $("normalize-phones").checked;
+    const dropEmpty = $("drop-empty").checked;
+    const dedupe = $("dedupe").checked;
+    const dedupeCol = $("dedupe-col").value;
+
+    // Find columns by header name pattern.
+    const emailCols = lowerEmails
+      ? header.map((h, i) => /email|e-mail/i.test(h.trim()) ? i : -1).filter(i => i >= 0)
+      : [];
+    const phoneCols = normalizePhones
+      ? header.map((h, i) => /phone|tel|mobile|cell/i.test(h.trim()) ? i : -1).filter(i => i >= 0)
+      : [];
+
+    // Transform.
+    data = data.map(row => row.map((cell, i) => {
+      let v = cell;
+      if (trim) v = v.trim();
+      if (emailCols.includes(i)) v = v.toLowerCase();
+      if (phoneCols.includes(i)) v = v.replace(/\D/g, "");
+      return v;
+    }));
+
+    if (dropEmpty) {
+      data = data.filter(row => row.some(cell => cell.trim().length > 0));
+    }
+
+    let duplicatesRemoved = 0;
+    if (dedupe) {
+      const seen = new Set();
+      const out = [];
+      for (const row of data) {
+        const key = dedupeCol !== "" ? (row[Number(dedupeCol)] ?? "") : row.join("");
+        if (seen.has(key)) { duplicatesRemoved++; continue; }
+        seen.add(key);
+        out.push(row);
+      }
+      data = out;
+    }
+
+    const finalRows = [header, ...data];
+    const csv = toCSV(finalRows);
+    $("output").value = csv;
+    $("download").disabled = false;
+    $("copy").disabled = false;
+
+    showStats({
+      rowsIn: beforeCount,
+      rowsOut: data.length,
+      duplicatesRemoved,
+      emailColsCleaned: emailCols.length,
+      phoneColsCleaned: phoneCols.length,
+    });
+  }
+
+  function showStats(s) {
+    const el = $("stats");
+    el.hidden = false;
+    el.innerHTML = `
+      <span>Rows: <b>${s.rowsIn}</b> → <b>${s.rowsOut}</b></span>
+      ${s.duplicatesRemoved ? `<span>Duplicates removed: <b>${s.duplicatesRemoved}</b></span>` : ""}
+      ${s.emailColsCleaned ? `<span>Email cols cleaned: <b>${s.emailColsCleaned}</b></span>` : ""}
+      ${s.phoneColsCleaned ? `<span>Phone cols cleaned: <b>${s.phoneColsCleaned}</b></span>` : ""}
+    `;
+  }
+
+  function showError(msg) {
+    const el = $("err");
+    el.hidden = false;
+    el.textContent = msg;
+  }
+
+  $("clean").addEventListener("click", clean);
+
+  $("download").addEventListener("click", () => {
+    const text = $("output").value;
+    if (!text) return;
+    const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "cleaned.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  $("copy").addEventListener("click", async () => {
+    const text = $("output").value;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      const btn = $("copy");
+      const original = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    } catch (e) {
+      showError("Clipboard not available. Use Download instead.");
+    }
+  });
+</script>
+</body>
+</html>
