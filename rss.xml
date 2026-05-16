@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>From Zero to Upwork Income — Claude Edition</title>
+    <link>https://zerotoupwork.com</link>
+    <description>A 61-lesson course on using Claude to earn freelance income on Upwork.</description>
+    <language>en</language>
+    <lastBuildDate>2026-05-16T12:32:15.977Z</lastBuildDate>
+    <item>
+      <title>0.1 — Why this course exists &amp; what AI actually is</title>
+      <link>https://zerotoupwork.com/lesson/00-01-why-this-course</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/00-01-why-this-course</guid>
+      <description>You probably think you already get AI. You&apos;ve used ChatGPT. Maybe you&apos;ve asked it to write an email, summarize a PDF, or help with homework. That experience is going to actively hurt you in this cours</description>
+    </item>
+    <item>
+      <title>0.2 — ChatGPT vs Claude vs Claude Code: three different products, three different jobs</title>
+      <link>https://zerotoupwork.com/lesson/00-02-chatgpt-vs-claude-vs-claude-code</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/00-02-chatgpt-vs-claude-vs-claude-code</guid>
+      <description>If you don&apos;t get the distinction between these three things, you&apos;ll spend the next year using Claude.ai (the website) and wondering why people on Twitter are building entire startups overnight. They&apos;r</description>
+    </item>
+    <item>
+      <title>0.3 — The money math: what Upwork freelancers using Claude actually earn</title>
+      <link>https://zerotoupwork.com/lesson/00-03-the-money-math</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/00-03-the-money-math</guid>
+      <description>You need to know what you&apos;re aiming at and what&apos;s realistic. Most &quot;make money with AI&quot; content is either delusional (&quot;$10k/month month one!&quot;) or pessimistic (&quot;AI is taking your job, doomer doomer&quot;). B</description>
+    </item>
+    <item>
+      <title>0.4 — Accounts and money you need before starting</title>
+      <link>https://zerotoupwork.com/lesson/00-04-accounts-and-costs</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/00-04-accounts-and-costs</guid>
+      <description>Nobody wants to do homework in lesson four, but here we are. Set these accounts up now or you&apos;ll hit friction at install (Lesson 0.5) and again when you build your Upwork profile (5.2). Five accounts </description>
+    </item>
+    <item>
+      <title>0.5 — Installing Claude Code on Mac or Windows</title>
+      <link>https://zerotoupwork.com/lesson/00-05-install-claude-code</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/00-05-install-claude-code</guid>
+      <description>This is the lesson where it stops being theory. By the end of this lesson, you have Claude Code running on your computer, logged into your Anthropic account, ready to build things. Take it slow. Read </description>
+    </item>
+    <item>
+      <title>0.6 — Your first conversation with Claude Code</title>
+      <link>https://zerotoupwork.com/lesson/00-06-first-conversation</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/00-06-first-conversation</guid>
+      <description>You&apos;ve installed it. Now you need the muscle memory of *using* it. This lesson is short and 100% hands-on — by the end, you&apos;ll have created a project folder, had a real conversation, and watched Claud</description>
+    </item>
+    <item>
+      <title>1.1 — Mental model: Claude is not Google. It&apos;s a smart, eager intern with amnesia.</title>
+      <link>https://zerotoupwork.com/lesson/01-01-mental-model</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/01-01-mental-model</guid>
+      <description>If you treat Claude like Google (&quot;just answer the question&quot;), you&apos;ll get mediocre output and blame the AI. If you treat Claude like a smart intern — who needs context, examples, and clear deliverables</description>
+    </item>
+    <item>
+      <title>1.2 — The four parts of every good prompt</title>
+      <link>https://zerotoupwork.com/lesson/01-02-prompt-anatomy</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/01-02-prompt-anatomy</guid>
+      <description>The &quot;intern model&quot; from 1.1 was the philosophy. This lesson is the recipe. You&apos;re going to learn a four-part template you can use for the rest of your career. It&apos;s called **CRTF**: Context, Role, Task</description>
+    </item>
+    <item>
+      <title>1.3 — Why &quot;show, don&apos;t tell&quot; — examples beat instructions</title>
+      <link>https://zerotoupwork.com/lesson/01-03-examples-over-instructions</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/01-03-examples-over-instructions</guid>
+      <description>There&apos;s a single technique that produces a bigger quality jump than any prompt template: **giving Claude examples of what you want.** It works because LLMs are pattern-matchers — show them three good </description>
+    </item>
+    <item>
+      <title>1.4 — The 10 prompt patterns you&apos;ll use 90% of the time</title>
+      <link>https://zerotoupwork.com/lesson/01-04-ten-prompt-patterns</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/01-04-ten-prompt-patterns</guid>
+      <description>Most of your prompting will be variations on the same 10 patterns. Memorize them and you stop spending mental energy on *how* to ask, and you spend it all on *what* you want. Think of them as your con</description>
+    </item>
+    <item>
+      <title>1.5 — Common beginner mistakes that make Claude look dumb</title>
+      <link>https://zerotoupwork.com/lesson/01-05-beginner-mistakes</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/01-05-beginner-mistakes</guid>
+      <description>Every time you think &quot;Claude is dumb,&quot; it&apos;s almost always one of these mistakes. Knowing them in advance saves you weeks of frustration and hundreds of dollars in wasted API calls. Most &quot;AI is useless</description>
+    </item>
+    <item>
+      <title>2.1 — What Claude Code is and why it changes the freelance game</title>
+      <link>https://zerotoupwork.com/lesson/02-01-what-is-claude-code</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/02-01-what-is-claude-code</guid>
+      <description>You&apos;ve installed Claude Code (Lesson 0.5) and had a first conversation (0.6). Now we go one level deeper. This lesson explains the *mental model* of what Claude Code is — what it can do, what it can&apos;t</description>
+    </item>
+    <item>
+      <title>2.2 — The terminal for non-developers: the only 12 commands you need</title>
+      <link>https://zerotoupwork.com/lesson/02-02-terminal-survival</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/02-02-terminal-survival</guid>
+      <description>The terminal looks scary because developers gatekept it for decades, not because it&apos;s actually hard. You need maybe twelve commands to do real work with Claude Code. Everything else is cosplay. This l</description>
+    </item>
+    <item>
+      <title>2.3 — Files, folders, and projects: how Claude Code thinks about your computer</title>
+      <link>https://zerotoupwork.com/lesson/02-03-files-and-projects</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/02-03-files-and-projects</guid>
+      <description>Most beginners stuff every project into the same folder, lose track of what&apos;s where, and end up with a mess that Claude can&apos;t navigate. A 5-minute habit — one project = one folder = one Claude session</description>
+    </item>
+    <item>
+      <title>2.4 — CLAUDE.md — teaching Claude about your project once, forever</title>
+      <link>https://zerotoupwork.com/lesson/02-04-claude-md</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/02-04-claude-md</guid>
+      <description>Claude has amnesia (Lesson 1.1). Every new session starts blank. The fix is CLAUDE.md — a single markdown file in your project that Claude reads automatically when you start a session. It&apos;s your proje</description>
+    </item>
+    <item>
+      <title>2.5 — Permission modes: auto-accept, ask, and when to actually trust Claude</title>
+      <link>https://zerotoupwork.com/lesson/02-05-permission-modes</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/02-05-permission-modes</guid>
+      <description>By default, Claude Code asks before doing anything — every file edit, every command, every web fetch. Safe but slow. There are faster modes that let Claude work autonomously. Knowing when to use which</description>
+    </item>
+    <item>
+      <title>2.6 — Git in one page: saving your work without breaking it</title>
+      <link>https://zerotoupwork.com/lesson/02-06-git-basics</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/02-06-git-basics</guid>
+      <description>Git is a time machine for your project. Every time you save a &quot;version,&quot; you can rewind to it later. This is what lets you take risks (try a refactor, let Claude yolo, experiment) without fear. If any</description>
+    </item>
+    <item>
+      <title>2.7 — Reading errors without panicking: the 5 patterns</title>
+      <link>https://zerotoupwork.com/lesson/02-07-reading-errors</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/02-07-reading-errors</guid>
+      <description>Errors look terrifying. They&apos;re long, red, full of file paths, and seem to be in a language only developers can read. They aren&apos;t. Once you know the 5 patterns, you skim the wall of text, spot the lin</description>
+    </item>
+    <item>
+      <title>2.8 — Your first real build: a personal landing page in 30 minutes</title>
+      <link>https://zerotoupwork.com/lesson/02-08-first-real-build</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/02-08-first-real-build</guid>
+      <description>This is the lesson where it gets real. You&apos;re going to use everything from Modules 0-2 to build an actual landing page for yourself. It serves three purposes: (a) you experience the full Claude Code w</description>
+    </item>
+    <item>
+      <title>3.1 — What &quot;Claude Maxxing&quot; means and why most freelancers don&apos;t do it</title>
+      <link>https://zerotoupwork.com/lesson/03-01-what-is-claude-maxxing</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/03-01-what-is-claude-maxxing</guid>
+      <description>There&apos;s a community of operators who treat Claude not as a chatbot but as **infrastructure** — extending it with skills, MCPs, autonomous loops, and verification layers. They post about it at claudema</description>
+    </item>
+    <item>
+      <title>3.2 — Skills explained: reusable slash commands that load on demand</title>
+      <link>https://zerotoupwork.com/lesson/03-02-skills</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/03-02-skills</guid>
+      <description>Skills are the single biggest productivity unlock in Claude Code. A skill is a saved prompt that Claude can run whenever you type a slash command. Once you have skills for your common tasks — proposal</description>
+    </item>
+    <item>
+      <title>3.3 — Installing the core skill stack from Claude Maxxing</title>
+      <link>https://zerotoupwork.com/lesson/03-03-installing-skills</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/03-03-installing-skills</guid>
+      <description>You don&apos;t have to write every skill yourself. The claudemaxxing.org community has built a public stack covering meta-orchestration, autonomous loops, and verification — all open-source, all battle-tes</description>
+    </item>
+    <item>
+      <title>3.4 — MCP servers: giving Claude hands and eyes</title>
+      <link>https://zerotoupwork.com/lesson/03-04-mcps</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/03-04-mcps</guid>
+      <description>Skills tell Claude what to do. MCPs give Claude the *ability* to do it. An MCP (Model Context Protocol server) is a connector that exposes external tools — a real browser, a Notion workspace, a databa</description>
+    </item>
+    <item>
+      <title>3.5 — The Ralph pattern: autonomous loops that work while you sleep</title>
+      <link>https://zerotoupwork.com/lesson/03-05-ralph-pattern</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/03-05-ralph-pattern</guid>
+      <description>Most Claude usage is &quot;ask, answer, ask, answer&quot; — interactive. The Ralph pattern is the opposite: you give Claude a goal and let it loop on its own, fresh context every iteration, until the goal is do</description>
+    </item>
+    <item>
+      <title>3.6 — `/verify` and Chain-of-Verification: making Claude double-check itself</title>
+      <link>https://zerotoupwork.com/lesson/03-06-cove</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/03-06-cove</guid>
+      <description>Claude hallucinates confidently. Most of the time it doesn&apos;t matter — you&apos;ll catch the error before shipping. But in a few specific situations, the hallucination is silent: the code *looks* right, *ru</description>
+    </item>
+    <item>
+      <title>3.7 — Writing your own first skill (and adding it to your stack)</title>
+      <link>https://zerotoupwork.com/lesson/03-07-writing-your-own-skill</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/03-07-writing-your-own-skill</guid>
+      <description>You&apos;ve seen what skills are (Lesson 3.2) and you&apos;ve installed some (Lesson 3.3). Now we make one. Your own. This lesson walks through the design and authoring of a real skill — `/proposal` — that you&apos;</description>
+    </item>
+    <item>
+      <title>4.1 — Project 1: A landing page from a screenshot or competitor URL</title>
+      <link>https://zerotoupwork.com/lesson/04-01-project-landing-page</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/04-01-project-landing-page</guid>
+      <description>Landing pages are Upwork&apos;s #1 small-budget category. Deliver one in 2-4 hours at $300-$600 and you have a business. This project teaches the most efficient workflow: input is a reference (a screenshot</description>
+    </item>
+    <item>
+      <title>4.2 — Project 2: A scraper that emails a daily report</title>
+      <link>https://zerotoupwork.com/lesson/04-02-project-scraper-report</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/04-02-project-scraper-report</guid>
+      <description>The second most common Upwork job category is &quot;scrape this and put it in a spreadsheet (or email me a summary).&quot; It&apos;s so common because every business owner has some recurring info they manually check</description>
+    </item>
+    <item>
+      <title>4.3 — Project 3: A no-code integration replacement (Zapier killer for one workflow)</title>
+      <link>https://zerotoupwork.com/lesson/04-03-project-zapier-killer</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/04-03-project-zapier-killer</guid>
+      <description>Most small businesses have one or two janky Zapier workflows that cost them $30-$100/month and break or require manual re-authentication every few weeks. You can offer a &quot;I&apos;ll replace this with a cust</description>
+    </item>
+    <item>
+      <title>4.4 — Project 4: A Chrome extension that solves one annoying problem</title>
+      <link>https://zerotoupwork.com/lesson/04-04-project-chrome-extension</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/04-04-project-chrome-extension</guid>
+      <description>Chrome extensions are surprisingly underrated as a service. People will pay $300-$1000 for a tiny custom extension that fixes a single annoyance in their daily workflow. They&apos;re fast to build (Claude </description>
+    </item>
+    <item>
+      <title>4.5 — Project 5: A niche AI chatbot trained on a knowledge base</title>
+      <link>https://zerotoupwork.com/lesson/04-05-project-niche-chatbot</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/04-05-project-niche-chatbot</guid>
+      <description>&quot;Build me an AI chatbot for my [business / website / docs]&quot; is one of the hottest job categories on Upwork in 2026. Most freelancers approach it wrong — they try to fine-tune models or set up complex </description>
+    </item>
+    <item>
+      <title>4.6 — Packaging each project: README, demo video, before/after, price tag</title>
+      <link>https://zerotoupwork.com/lesson/04-06-packaging-projects</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/04-06-packaging-projects</guid>
+      <description>A built project isn&apos;t a portfolio project until it&apos;s *packaged* for someone else to evaluate. The five projects you built in this module are raw materials. This lesson turns each one into a presentabl</description>
+    </item>
+    <item>
+      <title>5.1 — Upwork mental model: it&apos;s a search engine, not a job board</title>
+      <link>https://zerotoupwork.com/lesson/05-01-upwork-mental-model</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/05-01-upwork-mental-model</guid>
+      <description>While you&apos;re refreshing the job feed, a client is typing &quot;Claude automation expert&quot; into Upwork&apos;s search bar and hiring whoever shows up first. That&apos;s the asymmetry: most freelancers treat Upwork like</description>
+    </item>
+    <item>
+      <title>5.2 — Profile that converts: the formula that works in 2026</title>
+      <link>https://zerotoupwork.com/lesson/05-02-profile-that-converts</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/05-02-profile-that-converts</guid>
+      <description>Your profile is the search result clients see. It&apos;s also what clients read when deciding between you and 3 others they&apos;ve shortlisted. A weak profile loses 80% of the jobs you could have won. A strong</description>
+    </item>
+    <item>
+      <title>5.3 — Niche selection: where Claude users print money right now</title>
+      <link>https://zerotoupwork.com/lesson/05-03-niche-selection</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/05-03-niche-selection</guid>
+      <description>A niche is what turns &quot;freelancer&quot; into &quot;the person to call.&quot; Vague freelancers compete on price. Niche freelancers get inbound DMs from clients who specifically want them. This lesson helps you pick </description>
+    </item>
+    <item>
+      <title>5.4 — Reading job posts: green flags, red flags, scam patterns</title>
+      <link>https://zerotoupwork.com/lesson/05-04-reading-job-posts</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/05-04-reading-job-posts</guid>
+      <description>Every Connect you spend on a bad job is wasted money and wasted time. Every job you take from a difficult client costs you 5x in headaches. Learning to *read* job posts — not just skim them — is the h</description>
+    </item>
+    <item>
+      <title>5.5 — Pricing: hourly vs fixed, when to use what</title>
+      <link>https://zerotoupwork.com/lesson/05-05-pricing</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/05-05-pricing</guid>
+      <description>Pricing is the single biggest lever on your income. Get it wrong and you work hard for $15/hr. Get it right and the same projects pay $80-$150/hr effective. Upwork lets you bid hourly or fixed — knowi</description>
+    </item>
+    <item>
+      <title>5.6 — The &quot;first 5 jobs&quot; problem and the cold-start playbook</title>
+      <link>https://zerotoupwork.com/lesson/05-06-first-five-jobs</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/05-06-first-five-jobs</guid>
+      <description>Upwork&apos;s algorithm rewards reviews. Reviews come from completed jobs. Completed jobs come from clients choosing you — and clients usually choose people who already have reviews. This is the cold-start</description>
+    </item>
+    <item>
+      <title>5.7 — Connects, boosted proposals, and not lighting money on fire</title>
+      <link>https://zerotoupwork.com/lesson/05-07-connects-and-boosts</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/05-07-connects-and-boosts</guid>
+      <description>Upwork&apos;s &quot;Connects&quot; system is how the platform makes you pay to apply. Used well, they&apos;re cheap leverage. Used badly, they&apos;re a slow leak. Boosted proposals are a newer, more aggressive feature. This </description>
+    </item>
+    <item>
+      <title>6.1 — Why a scout agent and what it does for your day</title>
+      <link>https://zerotoupwork.com/lesson/06-01-why-scout-agent</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/06-01-why-scout-agent</guid>
+      <description>This is the module that compounds the rest of the course. A scout agent is a small Claude-powered program that runs every morning, browses Upwork for you, scores new jobs against your fit profile, and</description>
+    </item>
+    <item>
+      <title>6.2 — Upwork&apos;s RSS feeds, search URLs, and what the agent can actually see</title>
+      <link>https://zerotoupwork.com/lesson/06-02-upwork-feeds</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/06-02-upwork-feeds</guid>
+      <description>The scout needs a data source. Upwork provides official RSS feeds for saved searches — this is the safe, sanctioned, sustainable input. No scraping, no ToS violations, no waking up to a banned account</description>
+    </item>
+    <item>
+      <title>6.3 — Designing the scout: filters, scoring, and your personal &quot;fit&quot; rubric</title>
+      <link>https://zerotoupwork.com/lesson/06-03-scout-design</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/06-03-scout-design</guid>
+      <description>The scout is only as good as its rubric. Plug in a vague rubric and it surfaces noise. Plug in a sharp one and the morning digest is gold. This lesson is where you write yours. The actual installation</description>
+    </item>
+    <item>
+      <title>6.4 — Building the scout with Claude Code (using the prebuilt repo)</title>
+      <link>https://zerotoupwork.com/lesson/06-04-building-the-scout</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/06-04-building-the-scout</guid>
+      <description>Building a scout from scratch would take a week. We&apos;re not doing that. You&apos;re installing a ready-to-configure version that lives at `~/upwork-claude-course/scout-agent/`, plugging in your rubric, and </description>
+    </item>
+    <item>
+      <title>6.5 — Scheduling the scout: cron, launchd, or `/herobrine`</title>
+      <link>https://zerotoupwork.com/lesson/06-05-scheduling-the-scout</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/06-05-scheduling-the-scout</guid>
+      <description>A scout that runs only when you remember to run it is no better than manual triage. The whole point is &quot;runs while I sleep, digest waits in my inbox.&quot; This lesson sets up the schedule. 5 minutes to in</description>
+    </item>
+    <item>
+      <title>6.6 — The proposal-generator skill: from job post to tailored draft</title>
+      <link>https://zerotoupwork.com/lesson/06-06-proposal-generator-skill</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/06-06-proposal-generator-skill</guid>
+      <description>The scout&apos;s drafts are only as good as the `/proposal` skill they invoke. You wrote v1 of that skill in [3.7 — Writing your own skill](03-07-writing-your-own-skill.md) — this lesson sharpens it for sc</description>
+    </item>
+    <item>
+      <title>6.7 — Your daily 30-minute Upwork routine</title>
+      <link>https://zerotoupwork.com/lesson/06-07-daily-routine</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/06-07-daily-routine</guid>
+      <description>A skill is just instructions until it becomes a habit. The scout, the proposal skill, the refinement skill — none of them matter if you don&apos;t sit down at 8am and run the routine. This lesson is the ri</description>
+    </item>
+    <item>
+      <title>7.1 — The first call: scoping a job before you ever quote a number</title>
+      <link>https://zerotoupwork.com/lesson/07-01-scoping-call</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/07-01-scoping-call</guid>
+      <description>A client says yes to your proposal. Now what? The next 30-60 minutes — the scoping call — determine whether this contract goes smoothly or becomes a nightmare. Most freelancers skip scoping or do it b</description>
+    </item>
+    <item>
+      <title>7.2 — Writing the SOW and getting it signed in DMs</title>
+      <link>https://zerotoupwork.com/lesson/07-02-sow</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/07-02-sow</guid>
+      <description>A Statement of Work (SOW) is a short, written agreement of what you&apos;re building and for how much. On Upwork, the SOW often lives inside the contract description — not a separate signed document. But t</description>
+    </item>
+    <item>
+      <title>7.3 — Building fast with Claude Code without setting your hair on fire</title>
+      <link>https://zerotoupwork.com/lesson/07-03-building-fast-safely</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/07-03-building-fast-safely</guid>
+      <description>Speed is your edge on Upwork. But careless speed produces buggy deliverables and angry clients. This lesson teaches the rhythm of moving fast *and* safely — using everything from Modules 1-3 in the ri</description>
+    </item>
+    <item>
+      <title>7.4 — QA before delivery: the 10-minute checklist</title>
+      <link>https://zerotoupwork.com/lesson/07-04-qa-checklist</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/07-04-qa-checklist</guid>
+      <description>A 10-minute QA pass before delivery prevents most of the &quot;this is broken&quot; emails that destroy reviews. Most freelancers skip this step. Doing it consistently is what separates 4-star and 5-star averag</description>
+    </item>
+    <item>
+      <title>7.5 — Loom walkthroughs that turn delivery into upsell</title>
+      <link>https://zerotoupwork.com/lesson/07-05-loom-walkthroughs</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/07-05-loom-walkthroughs</guid>
+      <description>A Loom video sent with delivery is the single highest-ROI thing you can do as a freelancer. It takes 5 minutes to record, costs nothing, and converts a &quot;thanks, looks good&quot; review into a &quot;this person </description>
+    </item>
+    <item>
+      <title>7.6 — Asking for the review, the referral, and the next job</title>
+      <link>https://zerotoupwork.com/lesson/07-06-review-and-referral</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/07-06-review-and-referral</guid>
+      <description>The work is delivered. Most freelancers stop here and leave money on the table. The five minutes after a successful delivery are when reviews are most likely, referrals are most natural, and the door </description>
+    </item>
+    <item>
+      <title>8.1 — From freelancer to operator: when to start saying no</title>
+      <link>https://zerotoupwork.com/lesson/08-01-freelancer-to-operator</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/08-01-freelancer-to-operator</guid>
+      <description>Most freelancers cap out somewhere between $3k-$8k/month not because demand dries up, but because they stay in &quot;yes mode&quot; too long. Saying yes to everything keeps you a freelancer. Saying no strategic</description>
+    </item>
+    <item>
+      <title>8.2 — Productizing your top 3 services (fixed scope, fixed price, fast delivery)</title>
+      <link>https://zerotoupwork.com/lesson/08-02-productizing</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/08-02-productizing</guid>
+      <description>A productized service is the same engagement, every time. Same scope, same price, same delivery time, same process. Once you have one, clients buy without negotiating, you deliver in your sleep, and m</description>
+    </item>
+    <item>
+      <title>8.3 — Retainers and repeat clients: the boring money</title>
+      <link>https://zerotoupwork.com/lesson/08-03-retainers</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/08-03-retainers</guid>
+      <description>Project work is exciting but volatile. Some months you have 4 projects, some months you have 1. Retainers smooth that out: a fixed monthly fee for ongoing access to you. Boring revenue. Predictable. T</description>
+    </item>
+    <item>
+      <title>8.4 — When and how to raise your rates</title>
+      <link>https://zerotoupwork.com/lesson/08-04-raising-rates</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/08-04-raising-rates</guid>
+      <description>Rates that don&apos;t keep moving up stagnate. Every quarter, your skills improved, your portfolio grew, your reviews multiplied. If your rate is the same as 6 months ago, you&apos;ve effectively given yourself</description>
+    </item>
+    <item>
+      <title>8.5 — Diversifying off Upwork: your own site, referrals, content</title>
+      <link>https://zerotoupwork.com/lesson/08-05-diversifying</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/08-05-diversifying</guid>
+      <description>Upwork is a great launching pad. It&apos;s a dangerous final destination. Single-platform dependence means a policy change, a bad review streak, or an algorithm shift can crater your income overnight. By m</description>
+    </item>
+    <item>
+      <title>8.6 — Tax, contracts, and not getting screwed (light overview, not legal advice)</title>
+      <link>https://zerotoupwork.com/lesson/08-06-tax-and-contracts</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/08-06-tax-and-contracts</guid>
+      <description>The course has gotten you from $0 to a real freelance business. Once income passes a meaningful threshold, the boring back-office stuff starts to matter — and getting it wrong can cost you more than a</description>
+    </item>
+    <item>
+      <title>9.1 — How to stay current without doomscrolling AI Twitter</title>
+      <link>https://zerotoupwork.com/lesson/09-01-staying-current</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/09-01-staying-current</guid>
+      <description>One Friday in 2025, a Claude update cut a smart freelancer&apos;s proposal-drafting time in half overnight — and the freelancers who missed the release spent the next month rebuilding workflows they didn&apos;t</description>
+    </item>
+    <item>
+      <title>9.2 — The monthly tune-up: refreshing your skills, MCPs, and profile</title>
+      <link>https://zerotoupwork.com/lesson/09-02-monthly-tuneup</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/09-02-monthly-tuneup</guid>
+      <description>Tools accumulate cruft. Skills go stale. Profiles get out of sync with what you&apos;re actually selling. Left unchecked, you&apos;re running with worn-down tools. Once a month, an hour of housekeeping keeps th</description>
+    </item>
+    <item>
+      <title>9.3 — When to switch from freelance to building your own product</title>
+      <link>https://zerotoupwork.com/lesson/09-03-when-to-build-product</link>
+      <guid isPermaLink="true">https://zerotoupwork.com/lesson/09-03-when-to-build-product</guid>
+      <description>This is the final lesson of the course. By now you have a functioning Upwork business that pays you well. Some of you will stay there happily forever — that&apos;s a great outcome. But many of you will sta</description>
+    </item>
+  </channel>
+</rss>

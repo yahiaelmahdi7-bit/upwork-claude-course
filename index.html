@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/upwork-claude-course/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="From Zero to Upwork Income — an interactive course on using Claude to earn freelance income." />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      // Pre-paint prefs init — runs synchronously before first paint to avoid FOUC
+      (function() {
+        var PREFS_KEY = 'upwork-course:prefs:v1';
+        var defaults = {
+          theme: 'system',
+          spacing: 'comfortable',
+          fontSize: 'md',
+          lineLength: 'narrow',
+          focusMode: false
+        };
+        var prefs = defaults;
+        try {
+          var raw = localStorage.getItem(PREFS_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              prefs = {
+                theme: ['light', 'dark', 'system'].indexOf(parsed.theme) > -1 ? parsed.theme : defaults.theme,
+                spacing: ['cozy', 'comfortable', 'spacious'].indexOf(parsed.spacing) > -1 ? parsed.spacing : defaults.spacing,
+                fontSize: ['sm', 'md', 'lg', 'xl'].indexOf(parsed.fontSize) > -1 ? parsed.fontSize : defaults.fontSize,
+                lineLength: ['narrow', 'wide'].indexOf(parsed.lineLength) > -1 ? parsed.lineLength : defaults.lineLength,
+                focusMode: typeof parsed.focusMode === 'boolean' ? parsed.focusMode : defaults.focusMode
+              };
+            }
+          }
+        } catch (e) {}
+        var html = document.documentElement;
+        html.setAttribute('data-theme', prefs.theme);
+        html.setAttribute('data-spacing', prefs.spacing);
+        html.setAttribute('data-font-size', prefs.fontSize);
+        html.setAttribute('data-line-length', prefs.lineLength);
+        if (prefs.focusMode) html.setAttribute('data-focus-mode', '');
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <meta property="og:title" content="From Zero to Upwork Income — Claude Edition" />
+    <meta
+      property="og:description"
+      content="A 61-lesson interactive course on using Claude as your unfair advantage on Upwork."
+    />
+    <meta name="twitter:card" content="summary" />
+    <title>From Zero to Upwork Income — Claude Edition</title>
+    <script type="module" crossorigin src="/upwork-claude-course/assets/index-CsuBM7GL.js"></script>
+    <link rel="modulepreload" crossorigin href="/upwork-claude-course/assets/react-wPf_asOs.js">
+    <link rel="modulepreload" crossorigin href="/upwork-claude-course/assets/markdown-BnuBSmm9.js">
+    <link rel="modulepreload" crossorigin href="/upwork-claude-course/assets/search-DigTKvvb.js">
+    <link rel="stylesheet" crossorigin href="/upwork-claude-course/assets/index-BhEWSOxp.css">
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+  </body>
+</html>
